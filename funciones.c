@@ -7,13 +7,14 @@ int menu(){
     printf("Seleccione una opcion\n");
     printf("1.Crear estudiante\n");
     printf("2.Listar estudiantes\n");
+    printf("3.Editar estudiantes\n");
     printf(">> ");
-    int opc = validarFloatRango(1,2);
+    int opc = validarFloatRango(1,3);
     return opc;
 }
 
 
-void crearEstudiante(){
+void crearEstudiante(int pos){
     Estudiante estudiante;
     printf("Ingrese el nombre del estudiante: ");
     leerCadena(estudiante.nombre,20);
@@ -35,13 +36,23 @@ void crearEstudiante(){
         }
         estudiante.calificaciones[i].promedio = prom/3;
     }
-    guardarEstudiante(&estudiante);
+    guardarEstudiante(&estudiante, pos);
 }
 
-void guardarEstudiante(Estudiante *estudiante){
-    FILE *f = fopen("calificaciones.dat","ab+");
+void guardarEstudiante(Estudiante *estudiante, int pos){
+    FILE *f;
+
+    if (pos != -1)
+    {
+        f = fopen("calificaciones.dat","rb+");
+    }else{
+        f = fopen("calificaciones.dat","ab+");
+    }
     if (f==NULL){
         return;
+    }
+    if (pos != -1){
+        fseek(f,pos,SEEK_SET);
     }
     fwrite(estudiante,sizeof(Estudiante),1,f);
     fclose(f);
@@ -57,6 +68,37 @@ int leerEstudiante(Estudiante *estudiantes, int n){
     fclose(f);
     return numEstudiantes;
 }
+
+int buscarEstudiante(){
+    char nombreBuscar[20];
+    Estudiante estudiante;
+    int pos = 0;
+    int flag = 0;
+    printf("Ingrese el nombre del estudiante a buscar: ");
+    leerCadena(nombreBuscar,20);
+    FILE *f = fopen("calificaciones.dat","rb+");
+    if (f==NULL){
+        return -1;
+    }
+    while(fread(&estudiante,sizeof(Estudiante),1,f)){
+        if(strcmp(estudiante.nombre,nombreBuscar)==0){
+            flag = 1;
+            break;
+        }
+        pos = ftell(f);
+    }
+    fclose(f);
+    if(flag==0){
+        pos = -1;
+    }
+    return pos;
+}
+
+void editarEstudiante(){
+    int pos = buscarEstudiante();
+    crearEstudiante(pos);
+}
+
 
 void imprimirEstudiante(){
     Estudiante estudiantes[10];

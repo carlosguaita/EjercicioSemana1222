@@ -14,9 +14,11 @@ typedef struct
 }Estudiante;
 
 int menu();
-void crearEstudiante();
-void guardarEstudiante(Estudiante *estudiante);
+void crearEstudiante(int pos);
+void guardarEstudiante(Estudiante *estudiante, int pos);
 int leerEstudiante(Estudiante *estudiantes, int n);
 void imprimirEstudiante();
 void leerCadena(char *cadena, int n);
 float validarFloatRango(float a, float b);
+void editarEstudiante();
+int buscarEstudiante();

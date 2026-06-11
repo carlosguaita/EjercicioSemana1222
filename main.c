@@ -11,10 +11,13 @@ int main (int argc, char *argv[]) {
         switch (opc)
         {
         case 1:
-            crearEstudiante();
+            crearEstudiante(-1);
             break;
         case 2:
             imprimirEstudiante();
+            break;
+        case 3:
+            editarEstudiante();
             break;
         default:
             printf("No existe la opcion\n");
