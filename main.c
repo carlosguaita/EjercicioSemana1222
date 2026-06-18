@@ -19,6 +19,9 @@ int main (int argc, char *argv[]) {
         case 3:
             editarEstudiante();
             break;
+        case 4:
+            eliminarEstudiante();
+            break;
         default:
             printf("No existe la opcion\n");
             break;

@@ -22,3 +22,4 @@ void leerCadena(char *cadena, int n);
 float validarFloatRango(float a, float b);
 void editarEstudiante();
 int buscarEstudiante();
+void eliminarEstudiante();

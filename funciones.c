@@ -8,8 +8,9 @@ int menu(){
     printf("1.Crear estudiante\n");
     printf("2.Listar estudiantes\n");
     printf("3.Editar estudiantes\n");
+    printf("4.Eliminar estudiante\n");
     printf(">> ");
-    int opc = validarFloatRango(1,3);
+    int opc = validarFloatRango(1,4);
     return opc;
 }
 
@@ -99,6 +100,26 @@ void editarEstudiante(){
     crearEstudiante(pos);
 }
 
+void eliminarEstudiante(){
+    int pos = buscarEstudiante();
+    if (pos != -1)
+    {
+        FILE *f = fopen("calificaciones.dat","rb+");
+        if (f==NULL){
+            return;
+        }
+        fseek(f,pos,SEEK_SET);
+        Estudiante estudianteVacio;
+        estudianteVacio.nombre[0] = '\0';
+        estudianteVacio.edad = 0;
+        estudianteVacio.numCalificaciones = 0;
+        fwrite(&estudianteVacio,sizeof(Estudiante),1,f);
+        fclose(f);
+    }else{
+        printf("No se encontro el estudiante\n");
+    }
+}
+
 
 void imprimirEstudiante(){
     Estudiante estudiantes[10];
@@ -106,10 +127,14 @@ void imprimirEstudiante(){
     printf("#\t\tNombre\t\tEdad\t\tCant.Mat.\n");
     for (int i = 0; i < numEstudiantes; i++)
     {
-        printf("%d\t\t%s\t\t%d\t\t%d\n",i,
+        if (estudiantes[i].nombre[0] != '\0')
+        {
+            printf("%d\t\t%s\t\t%d\t\t%d\n",i,
                                         estudiantes[i].nombre,
                                         estudiantes[i].edad,
                                         estudiantes[i].numCalificaciones);
+        }
+        
     }
 }
 
